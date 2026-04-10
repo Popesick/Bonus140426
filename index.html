@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonusquiz - Team De Koidn</title>
+    <!-- Tailwind CSS für ein modernes, responsives Design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Ein bisschen Custom-CSS für weiche Übergänge */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col items-center p-4 sm:p-8">
+
+    <!-- ========================================== -->
+    <!-- STARTBILDSCHIRM (Begrüßung)                -->
+    <!-- ========================================== -->
+    <div id="intro-screen" class="max-w-2xl w-full bg-white rounded-2xl shadow-xl p-8 mt-10 fade-in text-center">
+        <div class="mb-6 flex justify-center">
+            <span class="text-6xl">🎁</span>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-indigo-600 mb-6">Verstecktes Bonusquiz</h1>
+        
+        <p class="text-lg md:text-xl leading-relaxed mb-4">
+            Hallo. Ihr habt heute das versteckte Bonusquiz gefunden. 
+            Ich gehe mal davon aus, dass ihr das Team <strong>"De Koidn"</strong> seid. 
+            Den Bonuspunkt kann sich aber natürlich auch jedes andere Team holen.
+        </p>
+        <p class="text-lg md:text-xl leading-relaxed mb-8">
+            Geht auf <strong>'Quiz starten'</strong> um loszulegen. 
+            Die Antworten notiert ihr und zeigt sie mir zwischen den Runden. 
+            Viel Spaß!
+        </p>
+
+        <button onclick="startQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full text-xl transition duration-300 transform hover:scale-105 shadow-lg">
+            🚀 Quiz starten
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- QUIZ-BILDSCHIRM (Bilder & MP3s)            -->
+    <!-- ========================================== -->
+    <div id="quiz-screen" class="max-w-5xl w-full hidden fade-in mt-6">
+        <h2 class="text-3xl font-bold text-center text-slate-700 mb-8">Die Bonus-Runde</h2>
+
+        <!-- Raster für die 4 Quiz-Elemente (2 Spalten auf großen Bildschirmen, 1 Spalte auf Handys) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <!-- ========================================== -->
+            <!-- BILD 1                                     -->
+            <!-- ========================================== -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col">
+                <!-- HIER DEN LINK ZU BILD 1 EINFÜGEN (bei src="..."): -->
+                <img src="https://drive.google.com/thumbnail?id=1TxFl22JHq7vjvJ-RcGDWvAYHNZJBCeub&sz=w800" 
+                     alt="Bild 1" 
+                     class="w-full h-64 object-cover">
+                
+                <div class="p-6 flex-grow">
+                    <h3 class="text-xl font-bold mb-2 text-indigo-600">Bild-Rätsel 1</h3>
+                    <!-- HIER DEINEN ERKLÄRENDEN TEXT FÜR BILD 1 EINFÜGEN: -->
+                    <p class="text-slate-600 text-lg">
+                        Das Bild ist eine Interpretation einer TV-Serie oder eines Films. Wie lautet der Titel der Serie/des Films?
+                    </p>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- BILD 2                                     -->
+            <!-- ========================================== -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden flex flex-col">
+                <!-- HIER DEN LINK ZU BILD 2 EINFÜGEN (bei src="..."): -->
+                <img src="https://drive.google.com/thumbnail?id=1borIFm3CpHlTqWVdh4-xvnWx5yGQMELY&sz=w800" 
+                     alt="Bild 2" 
+                     class="w-full h-64 object-cover">
+                
+                <div class="p-6 flex-grow">
+                    <h3 class="text-xl font-bold mb-2 text-indigo-600">Bild-Rätsel 2</h3>
+                    <!-- HIER DEINEN ERKLÄRENDEN TEXT FÜR BILD 2 EINFÜGEN: -->
+                    <p class="text-slate-600 text-lg">
+                        Das Bild ist eine Interpretation einer TV-Serie oder eines Films. Wie lautet der Titel der Serie/des Films?
+                    </p>
+                </div>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- MP3 1                                      -->
+            <!-- ========================================== -->
+            <div class="bg-white rounded-xl shadow-md p-6 flex flex-col justify-center border-t-4 border-indigo-500">
+                <div class="flex items-center mb-4">
+                    <span class="text-4xl mr-3">🎵</span>
+                    <h3 class="text-xl font-bold text-indigo-600">Audio-Rätsel 1</h3>
+                </div>
+                
+                <!-- HIER DEN LINK ZUR 1. MP3 EINFÜGEN (bei src="..."): -->
+                <iframe src="https://drive.google.com/file/d/1gf-nvlhVAnGp5yB11uubMayXhSBe6YJW/preview" class="w-full h-[140px] rounded-md border-0 mb-4" allow="autoplay"></iframe>
+
+                <!-- HIER DEINEN ERKLÄRENDEN TEXT FÜR MP3 1 EINFÜGEN: -->
+                <p class="text-slate-600 text-lg mt-2">
+                    Ihr hört hier die Interpretation eines bekannten Songs. Der Stil wurde geändert und der Text orientiert sich am originalen Text wurde aber dem jeweiligen Stil des Songs angepasst. Ich will von euch den Originalinterpreten und Songtitel wissen.
+                </p>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- MP3 2                                      -->
+            <!-- ========================================== -->
+            <div class="bg-white rounded-xl shadow-md p-6 flex flex-col justify-center border-t-4 border-indigo-500">
+                <div class="flex items-center mb-4">
+                    <span class="text-4xl mr-3">🎧</span>
+                    <h3 class="text-xl font-bold text-indigo-600">Audio-Rätsel 2</h3>
+                </div>
+                
+                <!-- HIER DEN LINK ZUR 2. MP3 EINFÜGEN (bei src="..."): -->
+                <iframe src="https://drive.google.com/file/d/1EbfwbL_MmdnLQjlo_3sEzOD9IPQyS2rX/preview" class="w-full h-[140px] rounded-md border-0 mb-4" allow="autoplay"></iframe>
+
+                <!-- HIER DEINEN ERKLÄRENDEN TEXT FÜR MP3 2 EINFÜGEN: -->
+                <p class="text-slate-600 text-lg mt-2">
+                    Ihr hört hier die Interpretation eines bekannten Songs. Der Stil wurde geändert und der Text orientiert sich am originalen Text wurde aber dem jeweiligen Stil des Songs angepasst. Ich will von euch den Originalinterpreten und Songtitel wissen.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Einfaches JavaScript zum Wechseln der Ansichten -->
+    <script>
+        function startQuiz() {
+            // Intro ausblenden
+            document.getElementById('intro-screen').classList.add('hidden');
+            // Quiz einblenden
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            // Scroll nach oben
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
